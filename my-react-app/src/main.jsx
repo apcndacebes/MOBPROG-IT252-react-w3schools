@@ -1,17 +1,28 @@
 import { createRoot } from 'react-dom/client';
 import styled from 'styled-components';
 
-const MyHeader = styled.h1`
+const Button = styled.button`
   padding: 10px 20px;
-  background-color: #007bff;
+  border: none;
+  border-radius: 4px;
   color: white;
+  cursor: pointer;
+`;
+
+const PrimaryButton = styled(Button)`
+  background-color: #007bff;
+`;
+
+const SuccessButton = styled(Button)`
+  background-color: #28a745;
 `;
 
 function App() {
   return (
-    <>
-      <MyHeader>Welcome!</MyHeader>
-    </>
+    <div>
+      <PrimaryButton>Primary</PrimaryButton>
+      <SuccessButton>Success</SuccessButton>
+    </div>
   );
 }
 
