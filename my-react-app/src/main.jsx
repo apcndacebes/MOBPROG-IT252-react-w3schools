@@ -1,14 +1,10 @@
 function Football() {
-  const shoot = (a, b) => {
-    alert(b.type);
-    /*
-    'b' represents the React event that triggered the function,
-    in this case the 'click' event
-    */
+  const shoot = (a) => {
+    alert(a);
   }
 
   return (
-    <button onClick={(event) => shoot("Goal!", event)}>Take the shot!</button>
+    <button onClick={() => shoot("Goal!")}>Take the shot!</button>
   );
 }
 
