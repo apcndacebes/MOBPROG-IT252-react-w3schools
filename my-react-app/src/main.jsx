@@ -1,4 +1,3 @@
-import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 
 function Home() {
@@ -32,9 +31,3 @@ function App() {
     </BrowserRouter>
   );
 }
-
-createRoot(document.getElementById('root')).render(
-  <App />
-);
-
-                    
