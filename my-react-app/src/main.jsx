@@ -1,20 +1,10 @@
-import { createRoot } from 'react-dom/client'
-
 function Car(props) {
+  const {brand, model} = props;
   return (
-    <h2>I am a {props.brand}!</h2>
-  );
-}
-
-function Garage() {
-  return (
-    <>
-      <h1>Who lives in my garage?</h1>
-      <Car brand="Ford" />
-    </>
+    <h2>I love my {brand} {model}!</h2>
   );
 }
 
 createRoot(document.getElementById('root')).render(
-  <Garage />
+  <Car brand="Ford" model="Mustang" color="red" year={1969} />
 );
