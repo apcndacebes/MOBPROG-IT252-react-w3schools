@@ -1,13 +1,11 @@
-class Car extends React.Component {
-  constructor(props) {
-    super(props);
-  }
-  render() {
-    return <h2>I am a {this.props.model}!</h2>;
-  }
+import { createRoot } from 'react-dom/client'
+
+function Car(myobj) {
+  return (
+    <h2>I am a {myobj.brand}!</h2>
+  );
 }
 
 createRoot(document.getElementById('root')).render(
-  <Car model="Mustang"/>
+  <Car brand="Ford" />
 );
-
