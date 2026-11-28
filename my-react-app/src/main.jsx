@@ -1,13 +1,19 @@
 import { createRoot } from 'react-dom/client';
-import { Suspense } from 'react';
-import MyFruits from './Fruits';
-//Click the "Fruits.jsx" tab to check out the Fruits.jsx file
+import { Suspense, lazy } from 'react';
+
+const Header = lazy(() => import('./Header'));
+const Content = lazy(() => import('./Content'));
+const Sidebar = lazy(() => import('./Sidebar'));
 
 function App() {
   return (
     <div>
       <Suspense fallback={<div>Loading...</div>}>
-        <MyFruits />
+        <Header />
+        <div style={{ display: 'flex' }}>
+          <Sidebar />
+          <Content />
+        </div>
       </Suspense>
     </div>
   );
