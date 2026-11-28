@@ -1,18 +1,14 @@
 import { createRoot } from 'react-dom/client'
 
 function Car() {
-  const mystyles = {
-    color: "red",
-    fontSize: "20px",
-    backgroundColor: "lightyellow",
+  const myfunc = () => {
+    alert('Hello World');
   };
-
   return (
-    <>
-      <h1 style={mystyles}>My car</h1>
-    </>
+    <button onClick={myfunc}>Click me</button>
   );
 }
+
 createRoot(document.getElementById('root')).render(
   <Car />
 );
