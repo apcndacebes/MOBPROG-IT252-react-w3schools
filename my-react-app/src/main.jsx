@@ -1,17 +1,20 @@
 import { createRoot } from 'react-dom/client'
 
-function Fruit() {
-  const x = 5;
-  let y = "Apple";
-  if (x < 10) {
-    y = "Banana";
-  }
-
+function Car() {
   return (
-    <h1>{y}</h1>
+    <h2>I am a Car!</h2>
+  );
+}
+
+function Garage() {
+  return (
+    <>
+      <h1>Who lives in my Garage?</h1>
+      <Car />
+    </>
   );
 }
 
 createRoot(document.getElementById('root')).render(
-  <Fruit />
+  <Garage />
 );
