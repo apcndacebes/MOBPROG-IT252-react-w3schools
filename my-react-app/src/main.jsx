@@ -1,29 +1,40 @@
 import { createRoot } from 'react-dom/client';
-import { createGlobalStyle } from 'styled-components';
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 
-const GlobalStyle = createGlobalStyle`
-  h1 {
-    color: white;
-    background-color: purple;
-    font-family: Arial, sans-serif;
-  }
+function Home() {
+  return <h1>Home Page</h1>;
+}
 
-  .myparagraph {
-    font-family: courier, monospace;
-    color: blue;
-  }
-`;
+function About() {
+  return <h1>About Page</h1>;
+}
+
+function Contact() {
+  return <h1>Contact Page</h1>;
+}
 
 function App() {
   return (
-    <>
-      <GlobalStyle />
-      <h1>Welcome!</h1>
-      <p className="myparagraph">This paragraph is styled with global styles.</p>
-    </>
+    <BrowserRouter>
+      {/* Navigation */}
+      <nav>
+        <Link to="/">Home</Link> |{" "}
+        <Link to="/about">About</Link> |{" "}
+        <Link to="/contact">Contact</Link>
+      </nav>
+
+      {/* Routes */}
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
 createRoot(document.getElementById('root')).render(
   <App />
 );
+
+                    
