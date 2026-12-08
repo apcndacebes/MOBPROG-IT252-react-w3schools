@@ -1,12 +1,12 @@
 import { useState } from "react";
 
 const items = [
-  { id: 1, title: "Neon Nights", caption: "Placeholder: a night photo I like.", bg: "linear-gradient(135deg, #0f6b45, #050807)" },
-  { id: 2, title: "Favorite Game", caption: "Placeholder: a screenshot of my favorite game.", bg: "linear-gradient(135deg, #d7263d, #1a0508)" },
-  { id: 3, title: "Books", caption: "Placeholder: books I'm reading.", bg: "linear-gradient(135deg, #f2a541, #3a2208)" },
-  { id: 4, title: "Outdoors", caption: "Placeholder: places I like to go.", bg: "linear-gradient(135deg, #1a8f6a, #0a1a14)" },
-  { id: 5, title: "Projects", caption: "Placeholder: my school projects.", bg: "linear-gradient(135deg, #8f1a2a, #0a0a0a)" },
-  { id: 6, title: "Research", caption: "Placeholder: things I research on my own.", bg: "linear-gradient(135deg, #c97d1f, #1a0f05)" },
+  { id: 1, title: "Neon Nights", caption: "Placeholder: a night photo I like.", bg: "linear-gradient(135deg, #0f8f62, #02100d)" },
+  { id: 2, title: "Favorite Game", caption: "Placeholder: a screenshot of my favorite game.", bg: "linear-gradient(135deg, #19d3a0, #06201b)" },
+  { id: 3, title: "Books", caption: "Placeholder: books I'm reading.", bg: "linear-gradient(135deg, #ffe14d, #1f3a12)" },
+  { id: 4, title: "Outdoors", caption: "Placeholder: places I like to go.", bg: "linear-gradient(135deg, #3dffb0, #0a1a14)" },
+  { id: 5, title: "Projects", caption: "Placeholder: my school projects.", bg: "linear-gradient(135deg, #0b6b55, #000000)" },
+  { id: 6, title: "Research", caption: "Placeholder: things I research on my own.", bg: "linear-gradient(135deg, #c9d94a, #0a1f12)" },
 ];
 
 function Gallery() {
