@@ -1,10 +1,42 @@
-$apc-blue: #003366; 
-$apc-gold: #f2a900; 
-$mobile-breakpoint: 768px; 
- 
-.apc-banner { 
-  background-color: $apc-blue; 
-  color: $apc-gold; 
-  padding: 1rem; 
-  text-align: center; 
-} 
+$neon: #2bff88;
+$red: #d7263d;
+$amber: #f2a541;
+$gap: 1.4rem;
+$bp-tablet: 800px;
+
+.credits {
+  .credit-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $gap;
+
+    @media (min-width: $bp-tablet) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .badge {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: $amber;
+
+    &.own {
+      color: $neon;
+    }
+  }
+
+  .disclosure {
+    margin-top: 2rem;
+    padding-left: 1rem;
+    border-left: 3px solid $red;
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+
+  .btn-row {
+    margin-top: 1rem;
+  }
+}
