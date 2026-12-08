@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import LegacyBadge from "../components/LegacyBadge";
 
 function Clock() {
   const [now, setNow] = useState(new Date());
@@ -26,7 +27,7 @@ function Home() {
         <Clock />
         <div className="container">
           <div className="hero-content">
-            <span className="label">A personal profile</span>
+            <LegacyBadge text="BSIT Sophomore" />
             <h1>
               Hello, I'm <span>Nethaniel Acebes</span>
             </h1>
