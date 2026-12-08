@@ -1,26 +1,55 @@
 function Home() {
   return (
-    <section>
-      <h1>Hello, I'm Nethaniel Acebes</h1>
-      <p style={{ color: "#8b93a7", marginBottom: "1.5rem" }}>
-        BSIT IT252 | MOBPROG Midterm Requirement
-      </p>
+    <>
+      <section id="home" className="hero">
+        <div className="neon-ring ring-1"></div>
+        <div className="neon-ring ring-2"></div>
+        <div className="timestamp">04:20 AM</div>
+        <div className="container">
+          <div className="hero-content">
+            <span className="label">A personal profile</span>
+            <h1>
+              Hello, I'm <span>Nethaniel Acebes</span>
+            </h1>
+            <p>
+              BSIT IT252 student at Asia Pacific College. Every moment leaves a
+              trace, and this is mine: my MOBPROG midterm project, built with
+              React.
+            </p>
+            <div className="btn-row">
+              <a className="btn" href="#gallery">View Gallery</a>
+              <a className="btn red" href="#guestbook">Sign Guestbook</a>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <div className="project-grid">
-        <div className="card">
-          <h3>About Me</h3>
-          <p>
-            I'm currently a second year college student at Asia Pacific College, I study BSIT I'm currently 19 years old soon to be 20. I want to learn more about networking how systems work and learning more programming languages.
-          </p>
+      <section id="about" className="section">
+        <div className="container">
+          <span className="label">Chapter I</span>
+          <h2 className="section-title">About Me</h2>
+          <p className="section-sub">A little about who I am.</p>
+          <div className="stack">
+            <div className="card">
+              <h3>Who I Am</h3>
+              <p>
+                I'm a second year college student at Asia Pacific College
+                taking BSIT. I'm 19 years old, soon to be 20. I want to learn
+                more about networking, how systems work, and more programming
+                languages.
+              </p>
+            </div>
+            <div className="card">
+              <h3>What I'm Into</h3>
+              <p>
+                I enjoy playing games, reading books, going outside, and doing
+                my own research on different kinds of things.
+              </p>
+            </div>
+          </div>
         </div>
-        <div className="card">
-          <h3>What I'm Into</h3>
-          <p>
-            I have interest in playing games, reading books, going outside, and doing my own research on different kind of things.
-          </p>
-        </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
 
