@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { ThemeContext } from "../context/ThemeContext";
 import styles from "./Header.module.css";
 
@@ -13,7 +13,7 @@ function Header() {
         <Link className={styles.link} to="/#about">About</Link>
         <Link className={styles.link} to="/#gallery">Gallery</Link>
         <Link className={styles.link} to="/#guestbook">Guestbook</Link>
-        <NavLink className={styles.link} to="/credits">Credits</NavLink>
+        <Link className={styles.link} to="/#credits">Credits</Link>
         <button
           type="button"
           className="theme-toggle"
