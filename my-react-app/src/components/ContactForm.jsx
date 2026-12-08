@@ -1,94 +1,118 @@
-import React, { useState, useRef, forwardRef } from 'react'; 
- 
-// React forwardRef component 
-const CustomInput = forwardRef((props, ref) => ( 
-  <input ref={ref} {...props} style={{ width: '100%', padding: '8px', marginBottom: '10px' }} /> 
-)); 
- 
-const ContactForm = () => { 
-  // Multiple Input Fields handled in one state object 
-  const [formData, setFormData] = useState({ 
-    name: '', 
-    inquiryType: 'Internship', // Select 
-    message: '',               // Textarea 
-    subscribe: false,          // Checkbox 
-    contactMethod: 'Email'     // Radio 
-  }); 
- 
-  const nameInputRef = useRef(null); // useRef Hook 
- 
-  const handleChange = (e) => { 
-    const { name, value, type, checked } = e.target; // Destructuring 
-    setFormData(prev => ({ 
-      ...prev, // Spread Operator 
-      [name]: type === 'checkbox' ? checked : value 
-    })); 
-  }; 
- 
-  const handleSubmit = (e) => { 
-    e.preventDefault(); 
-    alert(`Salamat, ${formData.name}! Your ${formData.inquiryType} message was sent.`); 
-  }; 
- 
-  return ( 
-    <form onSubmit={handleSubmit} style={{ marginTop: '2rem', maxWidth: '500px' }}> 
-      <h3>Connect with Me (Makati / Hybrid)</h3> 
-       
-      <button type="button" onClick={() => nameInputRef.current.focus()} style={{ marginBottom: '10px' }}> 
-        Focus Name Input 
-      </button> 
- 
-      {/* Text Input with forwardRef */} 
-      <CustomInput  
-        ref={nameInputRef} 
-        type="text"  
-        name="name"  
-        placeholder="Recruiter / Classmate Name"  
-        value={formData.name}  
-        onChange={handleChange}  
-        required  
-      /> 
- 
-      {/* Select Dropdown */} 
-      <label>Purpose: </label> 
-      <select name="inquiryType" value={formData.inquiryType} onChange={handleChange}> 
-        <option value="Internship">OJT / Internship Opportunity</option> 
-        <option value="Collab">APC Hackathon / Org Collab</option> 
-        <option value="Freelance">Freelance Web Project</option> 
-      </select> 
- 
-      {/* Radio Buttons */} 
-      <div style={{ margin: '10px 0' }}> 
-        <span>Preferred Reply: </span> 
-        <label> 
-          <input type="radio" name="contactMethod" value="Email" checked={formData.contactMethod === 'Email'} onChange={handleChange} /> Email 
-        </label> 
-        <label style={{ marginLeft: '10px' }}> 
-          <input type="radio" name="contactMethod" value="LinkedIn" checked={formData.contactMethod === 'LinkedIn'} onChange={handleChange} /> LinkedIn 
-        </label> 
-      </div> 
- 
-      {/* Textarea */} 
-      <textarea  
-        name="message"  
-        rows="4"  
-        placeholder="Write your message here..."  
-        value={formData.message}  
-        onChange={handleChange} 
-        style={{ width: '100%', padding: '8px' }} 
-      /> 
- 
-      {/* Checkbox */} 
-      <div style={{ margin: '10px 0' }}> 
-        <label> 
-          <input type="checkbox" name="subscribe" checked={formData.subscribe} onChange={handleChange} /> 
-          Send me a copy of your APC Resume (PDF) 
-        </label> 
-      </div> 
- 
-      <button type="submit">Send Message</button> 
-    </form> 
-  ); 
-}; 
- 
-export default ContactForm; 
+import { useRef, useState } from "react";
+
+function ContactForm() {
+  const nameRef = useRef(null);
+  const [form, setForm] = useState({
+    name: "",
+    type: "Feedback",
+    message: "",
+    rating: "5",
+    reply: false,
+  });
+  const [entries, setEntries] = useState([]);
+
+  const handleChange = (e) => {
+    const { name, value, type, checked } = e.target;
+    setForm((prev) => ({
+      ...prev,
+      [name]: type === "checkbox" ? checked : value,
+    }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setEntries((prev) => [{ ...form, id: Date.now() }, ...prev]);
+    setForm((prev) => ({ ...prev, name: "", message: "" }));
+    nameRef.current.focus();
+  };
+
+  return (
+    <section id="guestbook" className="section">
+      <div className="container">
+        <span className="label">Chapter III</span>
+        <h2 className="section-title">Guestbook</h2>
+        <p className="section-sub">
+          Leave a trace. Entries are not saved, so they disappear on refresh.
+        </p>
+
+        <form className="form card" onSubmit={handleSubmit}>
+          <label htmlFor="name">Your name</label>
+          <input
+            id="name"
+            ref={nameRef}
+            type="text"
+            name="name"
+            placeholder="Enter your name"
+            value={form.name}
+            onChange={handleChange}
+            required
+          />
+
+          <label htmlFor="type">Type of message</label>
+          <select id="type" name="type" value={form.type} onChange={handleChange}>
+            <option value="Feedback">Feedback</option>
+            <option value="Question">Question</option>
+            <option value="Greeting">Greeting</option>
+          </select>
+
+          <div className="options">
+            <span>Rating:</span>
+            {["1", "2", "3", "4", "5"].map((n) => (
+              <label key={n}>
+                <input
+                  type="radio"
+                  name="rating"
+                  value={n}
+                  checked={form.rating === n}
+                  onChange={handleChange}
+                />{" "}
+                {n}
+              </label>
+            ))}
+          </div>
+
+          <label htmlFor="message">Message</label>
+          <textarea
+            id="message"
+            name="message"
+            rows="4"
+            placeholder="Write your message here..."
+            value={form.message}
+            onChange={handleChange}
+            required
+          />
+
+          <label>
+            <input
+              type="checkbox"
+              name="reply"
+              checked={form.reply}
+              onChange={handleChange}
+            />{" "}
+            I'd like a reply
+          </label>
+
+          <button type="submit" className="btn">Post Comment</button>
+        </form>
+
+        <div className="stack" style={{ marginTop: "2rem" }}>
+          {entries.length === 0 && (
+            <p className="empty">No traces yet. Be the first.</p>
+          )}
+          {entries.map((entry) => (
+            <div key={entry.id} className="entry">
+              <strong>{entry.name}</strong>{" "}
+              <small>
+                {entry.type} | Rating {entry.rating}/5
+                {entry.reply ? " | wants a reply" : ""}
+              </small>
+              <p>{entry.message}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default ContactForm;
