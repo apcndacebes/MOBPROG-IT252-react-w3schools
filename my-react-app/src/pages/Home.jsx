@@ -62,7 +62,7 @@ function Home() {
               <h3>What I'm Into</h3>
               <p>
                 I enjoy playing games, reading books, going outside, and doing
-                my own research on different kinds of things.
+                photography.
               </p>
             </div>
           </div>
