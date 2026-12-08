@@ -14,11 +14,12 @@ function App() {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
+          } else {
+            entry.target.classList.remove("visible");
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.2 }
     );
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
