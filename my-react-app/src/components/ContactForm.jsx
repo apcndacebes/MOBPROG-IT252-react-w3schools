@@ -1,4 +1,7 @@
-import { useRef, useState } from "react";
+import { useRef, useState, forwardRef } from "react";
+
+const CustomInput = forwardRef((props, ref) => <input ref={ref} {...props} />);
+CustomInput.displayName = "CustomInput";
 
 function ContactForm() {
   const nameRef = useRef(null);
@@ -21,6 +24,7 @@ function ContactForm() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    alert(`Thank you, ${form.name}! Your ${form.type.toLowerCase()} was posted.`);
     setEntries((prev) => [{ ...form, id: Date.now() }, ...prev]);
     setForm((prev) => ({ ...prev, name: "", message: "" }));
     nameRef.current.focus();
@@ -37,7 +41,7 @@ function ContactForm() {
 
         <form className="form card" onSubmit={handleSubmit}>
           <label htmlFor="name">Your name</label>
-          <input
+          <CustomInput
             id="name"
             ref={nameRef}
             type="text"
