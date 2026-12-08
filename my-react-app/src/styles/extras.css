@@ -1,47 +1,151 @@
+.container {
+  max-width: 1400px;
+  padding: 0 2.5rem;
+}
+
 .section {
-  padding: 9rem 0 7rem;
-  scroll-margin-top: 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 7rem 0 4rem;
+  scroll-margin-top: 0;
   opacity: 0;
-  transform: translateY(50px);
+  transform: translateY(60px);
   transition: opacity 1s ease, transform 1s ease;
 }
 
 .section.visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
+}
+
+.section .label {
+  font-size: 1rem;
+  letter-spacing: 6px;
+}
+
+.section .section-title {
+  font-size: 5rem;
+  line-height: 1.1;
+}
+
+.section .section-sub {
+  font-size: 1.4rem;
+  margin-bottom: 2.5rem;
+}
+
+.section .stack {
+  gap: 1.8rem;
+}
+
+.section .card {
+  padding: 2.2rem;
+}
+
+.section .card h3 {
+  font-size: 2rem;
+  margin-bottom: 0.8rem;
+}
+
+.section .card p {
+  font-size: 1.3rem;
+  line-height: 1.8;
+}
+
+.section .form {
+  padding: 2.5rem;
+  gap: 1.2rem;
+}
+
+.section .form label {
+  font-size: 1rem;
+}
+
+.section .form input[type="text"],
+.section .form select,
+.section .form textarea {
+  font-size: 1.15rem;
+  padding: 0.85rem;
+}
+
+.section .form .btn {
+  font-size: 1.05rem;
+  padding: 0.8rem 2rem;
+  align-self: flex-start;
+}
+
+.section .entry p {
+  font-size: 1.2rem;
 }
 
 .section .card,
 .section .form,
 .section .entry {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.8s ease 0.25s, transform 0.8s ease 0.25s, border-color 0.25s, box-shadow 0.25s;
+  transform: translateY(30px);
+  transition: opacity 0.9s ease 0.3s, transform 0.9s ease 0.3s, border-color 0.25s, box-shadow 0.25s;
 }
 
 .section.visible .card,
 .section.visible .form,
 .section.visible .entry {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 .section.visible .card:nth-child(2) {
-  transition-delay: 0.5s;
+  transition-delay: 0.55s;
 }
 
 .section.visible .card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   transition-delay: 0s;
 }
 
 .footer {
-  margin-top: 4rem;
+  margin-top: 0;
+  font-size: 1rem;
+}
+
+@media (min-width: 900px) {
+  .section .stack {
+    flex-direction: row;
+  }
+
+  .section .stack .card {
+    flex: 1;
+  }
 }
 
 @media (max-width: 700px) {
+  .container {
+    padding: 0 1.2rem;
+  }
+
   .section {
-    padding: 6rem 0 5rem;
+    padding: 6rem 0 3rem;
+  }
+
+  .section .section-title {
+    font-size: 3.2rem;
+  }
+
+  .section .section-sub {
+    font-size: 1.1rem;
+  }
+
+  .section .card,
+  .section .form {
+    padding: 1.3rem;
+  }
+
+  .section .card h3 {
+    font-size: 1.6rem;
+  }
+
+  .section .card p {
+    font-size: 1.1rem;
   }
 }
 
