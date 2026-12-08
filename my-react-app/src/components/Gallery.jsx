@@ -1,42 +1,74 @@
-import { useState } from "react";
-
-const items = [
-  { id: 1, title: "Neon Nights", caption: "Placeholder: a night photo I like.", bg: "linear-gradient(135deg, #0f8f62, #02100d)" },
-  { id: 2, title: "Favorite Game", caption: "Placeholder: a screenshot of my favorite game.", bg: "linear-gradient(135deg, #19d3a0, #06201b)" },
-  { id: 3, title: "Books", caption: "Placeholder: books I'm reading.", bg: "linear-gradient(135deg, #ffe14d, #1f3a12)" },
-  { id: 4, title: "Outdoors", caption: "Placeholder: places I like to go.", bg: "linear-gradient(135deg, #3dffb0, #0a1a14)" },
-  { id: 5, title: "Projects", caption: "Placeholder: my school projects.", bg: "linear-gradient(135deg, #0b6b55, #000000)" },
-  { id: 6, title: "Research", caption: "Placeholder: things I research on my own.", bg: "linear-gradient(135deg, #c9d94a, #0a1f12)" },
-];
-
-function Gallery() {
-  const [selected, setSelected] = useState(items[0]);
-
-  return (
-    <section id="gallery" className="section">
-      <div className="container">
-        <span className="label">Chapter II</span>
-        <h2 className="section-title">Gallery</h2>
-        <p className="section-sub">Select a frame to read its caption.</p>
-        <div className="gallery-grid">
-          {items.map((item) => (
-            <div
-              key={item.id}
-              className={item.id === selected.id ? "frame selected" : "frame"}
-              onClick={() => setSelected(item)}
-            >
-              <div className="frame-img" style={{ background: item.bg }}>
-                {item.title}
-              </div>
-            </div>
-          ))}
-        </div>
-        <p className="gallery-caption">
-          <strong>{selected.title}:</strong> {selected.caption}
-        </p>
-      </div>
-    </section>
-  );
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: 140px;
+  grid-auto-flow: dense;
+  gap: 10px;
 }
 
-export default Gallery;
+.tile {
+  position: relative;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid #1d2a24;
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(215, 38, 61, 0.12), rgba(43, 255, 136, 0.08));
+  pointer-events: none;
+}
+
+.tile:hover {
+  transform: scale(1.02);
+  z-index: 2;
+  border-color: #f2a541;
+  box-shadow: 0 0 22px rgba(215, 38, 61, 0.45);
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(1.15) contrast(1.05);
+  transition: transform 0.4s;
+}
+
+.tile:hover .photo {
+  transform: scale(1.06);
+}
+
+.placeholder {
+  width: 100%;
+  height: 100%;
+}
+
+.wide {
+  grid-column: span 2;
+}
+
+.tall {
+  grid-row: span 2;
+}
+
+.big {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+@media (min-width: 700px) {
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 170px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .grid {
+    grid-auto-rows: 200px;
+  }
+}
