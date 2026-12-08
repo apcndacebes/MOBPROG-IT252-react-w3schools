@@ -1,4 +1,3 @@
-import { useState, useCallback } from "react";
 import ProjectCard from "../components/ProjectCard";
 
 const resources = [
@@ -9,15 +8,12 @@ const resources = [
   { id: 5, title: "Sass", description: "Variables and nesting for the credits styling.", link: "https://sass-lang.com", isOwn: false },
   { id: 6, title: "Vercel", description: "Hosting and deployment of the live site.", link: "https://vercel.com", isOwn: false },
   { id: 7, title: "W3Schools React Tutorial", description: "Class lessons and examples that guided the code.", link: "https://www.w3schools.com/react/", isOwn: false },
-  { id: 8, title: "Claude by Anthropic", description: "AI assistant used for code generation and debugging.", link: "https://claude.ai", isOwn: false },
+  { id: 8, title: "Claude by Anthropic", description: "AI assistant used to design and debug code.", link: "https://claude.ai", isOwn: false },
   { id: 9, title: "Wong Kar-wai films", description: "Visual inspiration: neon colors and film-strip mood (Chungking Express, In the Mood for Love).", link: "", isOwn: false },
   { id: 10, title: "Gallery photographs", description: "All eight gallery photos were taken by me.", link: "", isOwn: true },
 ];
 
 function Credits() {
-  const [selected, setSelected] = useState(null);
-  const handleSelect = useCallback((title) => setSelected(title), []);
-
   return (
     <section id="credits" className="section credits">
       <div className="container">
@@ -27,18 +23,12 @@ function Credits() {
 
         <div className="credit-grid">
           {resources.map((item) => (
-            <ProjectCard key={item.id} {...item} onSelect={handleSelect} />
+            <ProjectCard key={item.id} {...item} />
           ))}
         </div>
 
-        {selected && (
-          <p className="section-sub" style={{ marginTop: "1.5rem" }}>
-            Selected: {selected}
-          </p>
-        )}
-
         <p className="disclosure">
-          AI disclosure: I used Claude (by Anthropic) to help generate and debug
+          AI disclosure: I used Claude (by Anthropic) to help design and debug
           code for this project. I tested and edited the result myself, and the
           photos and personal text are my own.
         </p>
