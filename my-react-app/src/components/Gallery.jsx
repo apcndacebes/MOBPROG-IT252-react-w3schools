@@ -8,20 +8,23 @@ function Gallery() {
       <div className="container">
         <span className="label">Chapter II</span>
         <h2 className="section-title">Gallery</h2>
-        <p className="section-sub">A roll of moments. Scroll sideways.</p>
+        <p className="section-sub">A roll of moments. Hover to pause.</p>
       </div>
       <div className={styles.film}>
         <div className={styles.reel}>
-          {photos.map((n) => (
-            <figure key={n} className={styles.frame}>
-              <img
-                className={styles.photo}
-                src={`/photo${n}.jpg`}
-                alt={`Gallery photo ${n} of ${photos.length}`}
-                loading="lazy"
-              />
-              <span className={styles.num}>{n}A</span>
-            </figure>
+          {[0, 1].map((copy) => (
+            <div key={copy} className={styles.group} aria-hidden={copy === 1}>
+              {photos.map((n) => (
+                <figure key={n} className={styles.frame}>
+                  <img
+                    className={styles.photo}
+                    src={`/photo${n}.jpg`}
+                    alt={copy === 0 ? `Gallery photo ${n} of ${photos.length}` : ""}
+                  />
+                  <span className={styles.num}>{n}A</span>
+                </figure>
+              ))}
+            </div>
           ))}
         </div>
       </div>
