@@ -1,1 +1,68 @@
+[data-theme="day"] {
+  --bg: #f3ede0;
+  --panel: #fffaf0;
+  --panel-border: #d6c9b0;
+  --text: #1c1a17;
+  --muted: #5f5a50;
+  --neon: #0b7a47;
+  --red: #b3182f;
+  --amber: #9a5f08;
+}
 
+[data-theme="day"] input[type="text"],
+[data-theme="day"] select,
+[data-theme="day"] textarea {
+  background: #ffffff;
+}
+
+[data-theme="day"] .btn:hover,
+[data-theme="day"] .btn:focus,
+[data-theme="day"] .chip.active {
+  color: #ffffff;
+}
+
+[data-theme="day"] body::after {
+  opacity: 0.05;
+}
+
+.theme-toggle {
+  background: transparent;
+  color: #efe9dc;
+  border: 1px solid #2bff88;
+  padding: 0.3rem 0.9rem;
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus {
+  background: #2bff88;
+  color: #000000;
+}
+
+.filters {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.6rem;
+  transition: opacity 0.3s;
+}
+
+.filters.pending {
+  opacity: 0.6;
+}
+
+.chip {
+  padding: 0.4rem 1.2rem;
+  font-size: 0.8rem;
+}
+
+.chip.active {
+  background: var(--neon);
+  color: #000000;
+}
