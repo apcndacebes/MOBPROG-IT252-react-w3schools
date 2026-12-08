@@ -1,4 +1,4 @@
-const ProjectCard = ({ title, description, link, isOwn, onSelect }) => {
+const ProjectCard = ({ title, description, link, isOwn }) => {
   const cardStyle = {
     borderLeft: `3px solid ${isOwn ? "#2bff88" : "#f2a541"}`,
   };
@@ -15,16 +15,13 @@ const ProjectCard = ({ title, description, link, isOwn, onSelect }) => {
       <h3>{title}</h3>
       {badge}
       <p>{description}</p>
-      <div className="btn-row">
-        {link && (
+      {link && (
+        <div className="btn-row">
           <a className="btn" href={link} target="_blank" rel="noreferrer">
             Visit
           </a>
-        )}
-        <button type="button" className="btn red" onClick={() => onSelect(title)}>
-          Details
-        </button>
-      </div>
+        </div>
+      )}
     </div>
   );
 };
