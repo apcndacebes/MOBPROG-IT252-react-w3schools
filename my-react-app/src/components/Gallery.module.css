@@ -1,74 +1,83 @@
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  grid-auto-rows: 140px;
-  grid-auto-flow: dense;
-  gap: 10px;
+.film {
+  overflow-x: auto;
+  background: #120e0b;
+  border-top: 1px solid #2a211a;
+  border-bottom: 1px solid #2a211a;
+  box-shadow: 0 0 30px rgba(215, 38, 61, 0.25);
+  scroll-snap-type: x proximity;
+  scrollbar-color: #d7263d #0b0b0b;
+  scrollbar-width: thin;
 }
 
-.tile {
+.reel {
   position: relative;
-  overflow: hidden;
-  background: #000;
-  border: 1px solid #1d2a24;
-  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+  display: flex;
+  gap: 12px;
+  width: max-content;
+  padding: 44px 24px 58px;
 }
 
-.tile::after {
+.reel::before,
+.reel::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(215, 38, 61, 0.12), rgba(43, 255, 136, 0.08));
-  pointer-events: none;
+  left: 0;
+  right: 0;
+  height: 18px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='18'><rect x='7' y='4' width='14' height='10' rx='2' fill='%23050807'/></svg>");
+  background-repeat: repeat-x;
 }
 
-.tile:hover {
-  transform: scale(1.02);
-  z-index: 2;
-  border-color: #f2a541;
-  box-shadow: 0 0 22px rgba(215, 38, 61, 0.45);
+.reel::before {
+  top: 12px;
+}
+
+.reel::after {
+  bottom: 12px;
+}
+
+.frame {
+  flex: 0 0 auto;
+  width: 240px;
+  scroll-snap-align: center;
+  transition: transform 0.3s;
+}
+
+.frame:hover {
+  transform: translateY(-4px);
 }
 
 .photo {
-  width: 100%;
-  height: 100%;
+  width: 240px;
+  height: 320px;
   object-fit: cover;
   display: block;
+  border: 2px solid #000;
   filter: saturate(1.15) contrast(1.05);
-  transition: transform 0.4s;
+  transition: box-shadow 0.3s;
 }
 
-.tile:hover .photo {
-  transform: scale(1.06);
+.frame:hover .photo {
+  box-shadow: 0 0 22px rgba(43, 255, 136, 0.45);
 }
 
-.placeholder {
-  width: 100%;
-  height: 100%;
+.num {
+  display: block;
+  margin-top: 6px;
+  font-family: "Courier New", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  color: #f2a541;
+  text-shadow: 0 0 6px rgba(242, 165, 65, 0.6);
 }
 
-.wide {
-  grid-column: span 2;
-}
-
-.tall {
-  grid-row: span 2;
-}
-
-.big {
-  grid-column: span 2;
-  grid-row: span 2;
-}
-
-@media (min-width: 700px) {
-  .grid {
-    grid-template-columns: repeat(4, 1fr);
-    grid-auto-rows: 170px;
+@media (max-width: 700px) {
+  .frame {
+    width: 180px;
   }
-}
 
-@media (min-width: 1000px) {
-  .grid {
-    grid-auto-rows: 200px;
+  .photo {
+    width: 180px;
+    height: 240px;
   }
 }
