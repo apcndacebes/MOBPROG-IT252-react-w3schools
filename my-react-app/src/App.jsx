@@ -1,10 +1,29 @@
+import { useEffect } from "react";
 import Header from "./components/Header";
 import Home from "./pages/Home";
 import Gallery from "./components/Gallery";
 import ContactForm from "./components/ContactForm";
 import "./styles/global.css";
+import "./styles/extras.css";
 
 function App() {
+  useEffect(() => {
+    const sections = document.querySelectorAll(".section");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <>
       <Header />
