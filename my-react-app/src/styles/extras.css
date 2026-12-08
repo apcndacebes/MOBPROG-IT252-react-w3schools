@@ -1,1 +1,57 @@
+.section {
+  padding: 9rem 0 7rem;
+  scroll-margin-top: 20px;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 1s ease, transform 1s ease;
+}
 
+.section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.section .card,
+.section .form,
+.section .entry {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease 0.25s, transform 0.8s ease 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+
+.section.visible .card,
+.section.visible .form,
+.section.visible .entry {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.section.visible .card:nth-child(2) {
+  transition-delay: 0.5s;
+}
+
+.section.visible .card:hover {
+  transform: translateY(-3px);
+  transition-delay: 0s;
+}
+
+.footer {
+  margin-top: 4rem;
+}
+
+@media (max-width: 700px) {
+  .section {
+    padding: 6rem 0 5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section,
+  .section .card,
+  .section .form,
+  .section .entry {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
