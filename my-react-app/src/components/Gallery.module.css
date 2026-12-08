@@ -1,45 +1,60 @@
 .film {
-  overflow-x: auto;
+  overflow: hidden;
   background: #120e0b;
   border-top: 1px solid #2a211a;
   border-bottom: 1px solid #2a211a;
   box-shadow: 0 0 30px rgba(215, 38, 61, 0.25);
-  scroll-snap-type: x proximity;
-  scrollbar-color: #d7263d #0b0b0b;
-  scrollbar-width: thin;
 }
 
 .reel {
+  display: flex;
+  width: max-content;
+  animation: roll 45s linear infinite;
+}
+
+.film:hover .reel {
+  animation-play-state: paused;
+}
+
+@keyframes roll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.group {
   position: relative;
   display: flex;
   gap: 12px;
-  width: max-content;
-  padding: 44px 24px 58px;
+  padding: 44px 12px 58px 0;
 }
 
-.reel::before,
-.reel::after {
+.group::before,
+.group::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
   height: 18px;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='18'><rect x='7' y='4' width='14' height='10' rx='2' fill='%23050807'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='18'><rect x='5' y='4' width='14' height='10' rx='2' fill='%23050807'/></svg>");
   background-repeat: repeat-x;
 }
 
-.reel::before {
+.group::before {
   top: 12px;
 }
 
-.reel::after {
+.group::after {
   bottom: 12px;
 }
 
 .frame {
   flex: 0 0 auto;
   width: 240px;
-  scroll-snap-align: center;
+  margin: 0;
   transition: transform 0.3s;
 }
 
@@ -79,5 +94,15 @@
   .photo {
     width: 180px;
     height: 240px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film {
+    overflow-x: auto;
+  }
+
+  .reel {
+    animation: none;
   }
 }
