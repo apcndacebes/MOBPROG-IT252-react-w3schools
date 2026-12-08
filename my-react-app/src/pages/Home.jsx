@@ -31,8 +31,8 @@ function Home() {
               Hello, I'm <span>Nethaniel Acebes</span>
             </h1>
             <p>
-              BSIT IT252 student at Asia Pacific College. 
-              MOBPROG midterm project, built with
+              BSIT IT252 student at Asia Pacific College. Every moment leaves a
+              trace, and this is mine: my MOBPROG midterm project, built with
               React.
             </p>
             <div className="btn-row">
@@ -52,9 +52,9 @@ function Home() {
             <div className="card">
               <h3>Who I Am</h3>
               <p>
-                I'm a second year college student at Asia Pacific College
-                taking BSIT. I'm 19 years old, soon to be 20. I want to learn
-                more about networking, how systems work, and more programming
+                I'm a second-year BSIT student at Asia Pacific College. I'm 19
+                years old and will turn 20 soon. I want to learn more about
+                networking, how systems work, and different programming
                 languages.
               </p>
             </div>
