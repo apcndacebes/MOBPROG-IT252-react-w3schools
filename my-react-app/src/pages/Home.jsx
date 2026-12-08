@@ -30,11 +30,6 @@ function Home() {
             <h1>
               Hello, I'm <span>Nethaniel Acebes</span>
             </h1>
-            <p>
-              BSIT IT252 student at Asia Pacific College. Every moment leaves a
-              trace, and this is mine: my MOBPROG midterm project, built with
-              React.
-            </p>
             <div className="btn-row">
               <a className="btn" href="#gallery">View Gallery</a>
               <a className="btn red" href="#guestbook">Sign Guestbook</a>
