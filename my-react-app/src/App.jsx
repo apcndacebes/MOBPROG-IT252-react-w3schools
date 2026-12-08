@@ -78,6 +78,7 @@ function Landing() {
       >
         <ContactForm />
       </Suspense>
+      <Credits />
     </>
   );
 }
