@@ -1,74 +1,40 @@
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  grid-auto-rows: 140px;
-  grid-auto-flow: dense;
-  gap: 10px;
+import styles from "./Gallery.module.css";
+
+const items = [
+  { id: 1, size: "big", src: "", alt: "Photo 1", bg: "linear-gradient(135deg, #d7263d, #1a0508)" },
+  { id: 2, size: "", src: "", alt: "Photo 2", bg: "linear-gradient(135deg, #f2a541, #3a2208)" },
+  { id: 3, size: "", src: "", alt: "Photo 3", bg: "linear-gradient(135deg, #0f6b45, #050807)" },
+  { id: 4, size: "tall", src: "", alt: "Photo 4", bg: "linear-gradient(135deg, #2bff88, #0a1a14)" },
+  { id: 5, size: "wide", src: "", alt: "Photo 5", bg: "linear-gradient(135deg, #8f1a2a, #0a0a0a)" },
+  { id: 6, size: "", src: "", alt: "Photo 6", bg: "linear-gradient(135deg, #c97d1f, #1a0f05)" },
+  { id: 7, size: "", src: "", alt: "Photo 7", bg: "linear-gradient(135deg, #1a8f6a, #0a1a14)" },
+  { id: 8, size: "wide", src: "", alt: "Photo 8", bg: "linear-gradient(135deg, #d7263d, #050807)" },
+];
+
+function Gallery() {
+  return (
+    <section id="gallery" className="section">
+      <div className="container">
+        <span className="label">Chapter II</span>
+        <h2 className="section-title">Gallery</h2>
+        <p className="section-sub">A collage of moments.</p>
+        <div className={styles.grid}>
+          {items.map((item) => (
+            <div
+              key={item.id}
+              className={`${styles.tile} ${item.size ? styles[item.size] : ""}`}
+            >
+              {item.src ? (
+                <img className={styles.photo} src={item.src} alt={item.alt} />
+              ) : (
+                <div className={styles.placeholder} style={{ background: item.bg }}></div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
 
-.tile {
-  position: relative;
-  overflow: hidden;
-  background: #000;
-  border: 1px solid #1d2a24;
-  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
-}
-
-.tile::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(215, 38, 61, 0.12), rgba(43, 255, 136, 0.08));
-  pointer-events: none;
-}
-
-.tile:hover {
-  transform: scale(1.02);
-  z-index: 2;
-  border-color: #f2a541;
-  box-shadow: 0 0 22px rgba(215, 38, 61, 0.45);
-}
-
-.photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  filter: saturate(1.15) contrast(1.05);
-  transition: transform 0.4s;
-}
-
-.tile:hover .photo {
-  transform: scale(1.06);
-}
-
-.placeholder {
-  width: 100%;
-  height: 100%;
-}
-
-.wide {
-  grid-column: span 2;
-}
-
-.tall {
-  grid-row: span 2;
-}
-
-.big {
-  grid-column: span 2;
-  grid-row: span 2;
-}
-
-@media (min-width: 700px) {
-  .grid {
-    grid-template-columns: repeat(4, 1fr);
-    grid-auto-rows: 170px;
-  }
-}
-
-@media (min-width: 1000px) {
-  .grid {
-    grid-auto-rows: 200px;
-  }
-}
+export default Gallery;
