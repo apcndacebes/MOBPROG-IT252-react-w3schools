@@ -1,23 +1,70 @@
-import React from 'react'; 
-import ReactDOM from 'react-dom'; 
- 
-const Modal = ({ isOpen, onClose, projectTitle }) => { 
-  if (!isOpen) return null; // Conditional Rendering 
- 
-  return ReactDOM.createPortal( 
-    <div style={{ 
-      position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, 
-      backgroundColor: 'rgba(0,0,0,0.7)', display: 'flex', 
-      justifyContent: 'center', alignItems: 'center', zIndex: 1000 
-    }}> 
-      <div style={{ background: 'white', padding: '2rem', borderRadius: '8px', maxWidth: '400px' }}> 
-        <h2>{projectTitle}</h2> 
-        <p>Built during my 2nd Year at Asia Pacific College. Ready for live demo!</p> 
-        <button onClick={onClose} style={{ marginTop: '1rem' }}>Close</button> 
-      </div> 
-    </div>, 
-    document.getElementById('modal-root') 
-  ); 
-}; 
- 
-export default Modal; 
+import { useEffect } from "react";
+import { createPortal } from "react-dom";
+import styles from "./Gallery.module.css";
+
+function Modal({ isOpen, src, alt, onClose, onPrev, onNext }) {
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const onKey = (e) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowRight") onNext();
+      if (e.key === "ArrowLeft") onPrev();
+    };
+
+    window.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [isOpen, onClose, onNext, onPrev]);
+
+  if (!isOpen) return null;
+
+  const imgStyle = {
+    border: "2px solid #f2a541",
+    boxShadow: "0 0 50px rgba(215, 38, 61, 0.55)",
+  };
+
+  return createPortal(
+    <div
+      className={styles.lightbox}
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Enlarged photo"
+    >
+      <img key={src} className={styles.zoomed} style={imgStyle} src={src} alt={alt} />
+      <button
+        type="button"
+        className={`${styles.nav} ${styles.prev}`}
+        onClick={(e) => {
+          e.stopPropagation();
+          onPrev();
+        }}
+        aria-label="Previous photo"
+      >
+        &#8249;
+      </button>
+      <button
+        type="button"
+        className={`${styles.nav} ${styles.next}`}
+        onClick={(e) => {
+          e.stopPropagation();
+          onNext();
+        }}
+        aria-label="Next photo"
+      >
+        &#8250;
+      </button>
+      <button type="button" className={styles.close} onClick={onClose} aria-label="Close">
+        &times;
+      </button>
+    </div>,
+    document.body
+  );
+}
+
+export default Modal;
