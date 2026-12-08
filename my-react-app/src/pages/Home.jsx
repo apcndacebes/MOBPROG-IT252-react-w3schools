@@ -31,8 +31,8 @@ function Home() {
               Hello, I'm <span>Nethaniel Acebes</span>
             </h1>
             <p>
-              BSIT IT252 student at Asia Pacific College. Every moment leaves a
-              trace, and this is mine: my MOBPROG midterm project, built with
+              BSIT IT252 student at Asia Pacific College. 
+              MOBPROG midterm project, built with
               React.
             </p>
             <div className="btn-row">
