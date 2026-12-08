@@ -1,18 +1,23 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Header from "./components/Header";
 import Home from "./pages/Home";
+import Gallery from "./components/Gallery";
+import ContactForm from "./components/ContactForm";
 import "./styles/global.css";
 
 function App() {
   return (
-    <BrowserRouter>
+    <>
       <Header />
-      <main className="container">
-        <Routes>
-          <Route path="/" element={<Home />} />
-        </Routes>
+      <main>
+        <Home />
+        <Gallery />
+        <ContactForm />
       </main>
-    </BrowserRouter>
+      <footer className="footer">
+        <p>Nethaniel Acebes | IT252 | MOBPROG Midterm Requirement</p>
+        <p>Built with React + Vite, hosted on Vercel.</p>
+      </footer>
+    </>
   );
 }
 
