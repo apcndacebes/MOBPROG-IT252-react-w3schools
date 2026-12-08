@@ -1,10 +1,29 @@
+import { useState, useEffect } from "react";
+
+function Clock() {
+  const [now, setNow] = useState(new Date());
+
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  const time = now.toLocaleTimeString("en-US", {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  });
+
+  return <div className="timestamp">{time}</div>;
+}
+
 function Home() {
   return (
     <>
       <section id="home" className="hero">
         <div className="neon-ring ring-1"></div>
         <div className="neon-ring ring-2"></div>
-        <div className="timestamp">04:20 AM</div>
+        <Clock />
         <div className="container">
           <div className="hero-content">
             <span className="label">A personal profile</span>
