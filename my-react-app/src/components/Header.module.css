@@ -1,49 +1,66 @@
 .navbar {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 20;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.9rem 2rem;
-  background: rgba(5, 8, 7, 0.92);
-  border-bottom: 1px solid #d7263d;
-  box-shadow: 0 2px 18px rgba(215, 38, 61, 0.3);
+  justify-content: center;
+  padding: 1.1rem 1rem;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
 }
 
-.brand {
-  font-family: Georgia, "Times New Roman", serif;
-  letter-spacing: 4px;
-  color: #2bff88;
-  text-shadow: 0 0 10px rgba(43, 255, 136, 0.7);
+/* faint neon line that fades out at both edges */
+.navbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #2bff88 30%,
+    #f2a541 50%,
+    #d7263d 70%,
+    transparent
+  );
+  opacity: 0.7;
 }
 
 .links {
   display: flex;
-  gap: 1.5rem;
+  gap: 2.4rem;
 }
 
 .link {
   color: #efe9dc;
-  font-size: 0.8rem;
-  letter-spacing: 3px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.85rem;
+  letter-spacing: 4px;
   text-transform: uppercase;
+  transition: color 0.25s, text-shadow 0.25s;
 }
 .link:visited {
   color: #efe9dc;
 }
 .link:hover,
 .link:focus {
-  color: #f2a541;
+  color: #2bff88;
+  text-shadow: 0 0 10px rgba(43, 255, 136, 0.7);
 }
 
 @media (max-width: 600px) {
   .navbar {
-    flex-direction: column;
-    gap: 0.5rem;
-    padding: 0.8rem 1rem;
+    padding: 0.8rem 0.5rem;
   }
   .links {
     gap: 1rem;
+  }
+  .link {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
   }
 }
